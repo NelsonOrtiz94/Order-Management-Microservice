@@ -22,7 +22,7 @@ Cada orden tiene: `id`, `customerId`, `products`, `totalAmount` y `status` (`CRE
 
 ---
 
-## 🏛️ ¿Por qué Arquitectura Hexagonal?
+## ¿Por qué Arquitectura Hexagonal?
 
 La **Arquitectura Hexagonal** (también llamada *Ports & Adapters*, propuesta por Alistair Cockburn) resuelve un problema clásico: **el código de negocio mezclado con detalles técnicos** (base de datos, HTTP, frameworks).
 
