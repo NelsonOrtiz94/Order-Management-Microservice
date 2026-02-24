@@ -1,4 +1,4 @@
-# 🛒 Order Management Microservice
+# Order Management Microservice
 
 > **Ejercicio Práctico — Java + Spring Boot**  
 > Evaluación: Arquitectura Hexagonal + Principios SOLID | Nivel Junior
@@ -7,7 +7,7 @@ Microservicio de gestión de **órdenes de compra** desarrollado con **Java 17 +
 
 ---
 
-## 📌 ¿Qué hace este sistema?
+## ¿Qué hace este sistema?
 
 El sistema permite gestionar el ciclo de vida de una orden de compra:
 
@@ -50,7 +50,7 @@ El dominio no sabe que existe Spring, JPA, HTTP ni ningún framework.
 
 ---
 
-## 🗂️ Estructura del proyecto
+## Estructura del proyecto
 
 ```
 src/main/java/org/example/
@@ -131,7 +131,7 @@ src/main/java/org/example/
 
 ---
 
-## 🔄 Flujo completo de una petición
+## Flujo completo de una petición
 
 ### Ejemplo: `POST /orders` (Crear una orden)
 
@@ -179,12 +179,12 @@ src/main/java/org/example/
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-> 🔑 **Clave:** `CreateOrderService` nunca importa `OrderController`, ni `JpaOrderRepositoryAdapter`.  
+> **Clave:** `CreateOrderService` nunca importa `OrderController`, ni `JpaOrderRepositoryAdapter`.  
 > Solo habla con **interfaces** (`OrderRepositoryPort`, `DomainEventPublisher`). Eso es inversión de dependencias.
 
 ---
 
-## 🧱 Principios SOLID — Dónde y cómo se aplicaron
+## Principios SOLID — Dónde y cómo se aplicaron
 
 ### S — Single Responsibility Principle
 > *"Cada clase tiene una única razón para cambiar."*
@@ -280,7 +280,7 @@ public CreateOrderUseCase createOrderUseCase(
 
 ---
 
-## 🧠 Decisiones de diseño
+##  Decisiones de diseño
 
 ### 1. Entidad `Order` con comportamiento rico (Non-Anemic Domain Model)
 
@@ -373,7 +373,7 @@ OrderResponse.from(order)  // Factory method expresivo
 
 ---
 
-## ⚙️ Tecnologías utilizadas y para qué
+## Tecnologías utilizadas y para qué
 
 | Tecnología | Versión | ¿Para qué se usa en este proyecto? |
 |------------|---------|-------------------------------------|
@@ -398,7 +398,7 @@ Si el día de mañana migras de Spring a Quarkus o Micronaut, solo reescribes la
 
 ---
 
-## 🚀 Cómo ejecutar
+## Cómo ejecutar
 
 ```bash
 # Clonar y ejecutar
@@ -411,7 +411,7 @@ La aplicación arranca en **`http://localhost:8080`**
 
 ---
 
-## 📡 Endpoints — Guía para Postman
+##  Endpoints — Guía para Postman
 
 ### 1. ✅ Crear una orden
 ```
@@ -515,7 +515,7 @@ GET http://localhost:8080/orders/{id}
 
 ---
 
-## 🧪 Tests — 33 en total, todos pasan
+## Tests — 33 en total, todos pasan
 
 ```bash
 ./gradlew test
@@ -556,7 +556,7 @@ Esto garantiza que los tests son **rápidos**, **deterministas** y **aislados de
 
 ---
 
-## 🎁 Bonus implementados
+## Bonus implementados
 
 | Bonus | Estado | Dónde está |
 |-------|--------|-----------|
@@ -567,7 +567,7 @@ Esto garantiza que los tests son **rápidos**, **deterministas** y **aislados de
 
 ---
 
-## 📋 Checklist de evaluación
+## Checklist de evaluación
 
 ### Arquitectura Hexagonal
 - [x] ¿El dominio está completamente desacoplado? → `Order.java` no tiene ningún import de Spring/JPA
